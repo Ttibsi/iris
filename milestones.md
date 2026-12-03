@@ -66,6 +66,8 @@
 * [x] `d`
     * [x] `l` (delete line)
     * [x] `w` (delete word)
+    * [ ] `e` (delete to end of line)
+    * [ ] `0` (delete to beginning of line)
 * [x] `J`
 * [x] `K`
 * [x] `e`
