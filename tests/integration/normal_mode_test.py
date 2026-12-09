@@ -558,15 +558,20 @@ def test_dl_end_of_file(r: TmuxRunner):
     assert r.lines()[2] == "~"
 
 
-@setup("tests/fixture/test_file_1.txt")
+@setup("tests/fixture/lorem_ipsum.txt")
 def test_dw_key(r: TmuxRunner):
     r.press("w")
     r.press("l")
     r.press("l")
 
+    starting_pos = r.cursor_pos()
+
     r.type_str("dw")  # delete word
 
     assert "Lorem ipsum" not in r.lines()[0]
+    assert r.cursor_pos() != starting_pos
+    assert r.cursor_pos()[0] == starting_pos[0]
+    assert r.cursor_pos()[1] == (starting_pos[1] - 2)
 
 
 @setup("tests/fixture/test_file_1.txt")
