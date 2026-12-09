@@ -415,7 +415,8 @@ void Model::toggle_case() {
         } break;
 
         case ActionType::DelCurrentWord: {
-            delete_current_word({cur_change.text.value(), current_char, current_line});
+            std::ignore =
+                delete_current_word({cur_change.text.value(), current_char, current_line});
         } break;
 
         case ActionType::IndentLine: {
