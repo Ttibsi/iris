@@ -3,8 +3,7 @@
 * `;lineno` command now toggles line numbers
 * Simplified populating version command with rawterm version at build time in
 python script
-
-### v0.0.4 | 27/Sept/2026
+* `dw` now moves the cursor to the start of the word being deleted
 
 ### v0.0.4 | 27/Sept/2026
 * `>` now intends the current line.
