@@ -493,9 +493,10 @@ void Model::delete_current_line() {
     return ret;
 }
 
-void Model::delete_current_word(const WordPos pos) {
+[[nodiscard]] int Model::delete_current_word(const WordPos pos) {
     unsaved = true;
     buf.at(pos.lineno).erase(pos.start_pos, pos.text.size());
+    return current_char - pos.start_pos;
 }
 
 [[nodiscard]] std::vector<std::string> Model::search_text(const std::string& input) const {
