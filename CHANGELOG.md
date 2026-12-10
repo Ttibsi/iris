@@ -4,6 +4,8 @@
 * Simplified populating version command with rawterm version at build time in
 python script
 
+* `wqa` now closes previously unsaved windows after triggering a save
+
 ### v0.0.4 | 27/Sept/2026
 
 ### v0.0.4 | 27/Sept/2026
