@@ -3,6 +3,7 @@
 * `;lineno` command now toggles line numbers
 * Simplified populating version command with rawterm version at build time in
 python script
+* added `;listbuf` and `;listmark` as aliases for `;lb` and `;lm`
 
 ### v0.0.4 | 27/Sept/2026
 
