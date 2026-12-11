@@ -626,7 +626,7 @@ bool Controller::parse_command() {
         return false;
 
         // list marks
-    } else if (cmd.substr(0, 3) == ";lm") {
+    } else if (cmd.substr(0, 3) == ";lm" || cmd == ";listmark") {
         std::vector<std::string> body = {};
         const Model* const active_model = view.get_active_model();
 
@@ -714,7 +714,7 @@ bool Controller::parse_command() {
 
     } else if (cmd == ";ls") {
         view.display_message(std::string("Did you mean: `lb`"), rawterm::Colors::red);
-    } else if (cmd == ";lb") {
+    } else if (cmd == ";lb" || cmd == ";listbuf") {
         return display_all_buffers();
 
         // Toggle line numbers
