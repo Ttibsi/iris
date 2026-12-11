@@ -4,6 +4,10 @@
 * Simplified populating version command with rawterm version at build time in
 python script
 
+* When adding/removing newlines, the line numbers now adjust their padding
+based on the number of digits in the line number. Padding would previously
+not change when reaching `10` or `100` etc
+
 ### v0.0.4 | 27/Sept/2026
 
 ### v0.0.4 | 27/Sept/2026

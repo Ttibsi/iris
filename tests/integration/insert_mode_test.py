@@ -153,6 +153,20 @@ def test_backspace_newline(r: TmuxRunner):
     assert status_bar[-1][2:] == f"{len(line_1_clean) + 1}"
 
 
+@setup("tests/fixture/test_file_3.txt")
+def test_backspace_newline_lineno_indent(r: TmuxRunner):
+    r.iris_cmd("10")
+    assert r.cursor_pos() == (9, 4)
+
+    r.press("i")
+    r.press("BSpace")
+    r.press("Escape")
+    assert r.cursor_pos() == (8, 13)
+
+    r.press("_")
+    assert r.cursor_pos() == (8, 3)
+
+
 @setup("tests/fixture/test_file_1.txt")
 def test_backspace_tab_space(r: TmuxRunner):
     r.press("j")

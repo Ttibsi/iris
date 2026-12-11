@@ -99,8 +99,12 @@ template <typename T, typename U>
                 // actual backspace
                 Redraw ret = v->get_active_model()->backspace();
                 if (ret.type == RedrawType::Screen) {
+                    const int prev_offset = v->line_number_offset;
+                    v->set_lineno_offset(v->get_active_model());
                     v->cur.move_up();
                     v->cur.move_right(int32_t(prev_line_len));
+
+                    if (prev_offset > v->line_number_offset) { v->cur.move_left(); }
                 } else {
                     v->cur.move_left(ret.count);
                 }
@@ -298,6 +302,7 @@ template <typename T, typename U>
                 v->get_active_model()->current_char));
 
             const std::size_t count = v->get_active_model()->newline();
+            v->set_lineno_offset(v->get_active_model());
             if (!(v->cur.vertical == v->view_size.vertical - 2)) {
                 v->cur.move_down();
             } else {
