@@ -6,6 +6,10 @@ python script
 * `dw` now moves the cursor to the start of the word being deleted
 * `wqa` now closes previously unsaved windows after triggering a save
 
+* When adding/removing newlines, the line numbers now adjust their padding
+based on the number of digits in the line number. Padding would previously
+not change when reaching `10` or `100` etc
+
 ### v0.0.4 | 27/Sept/2026
 * `>` now intends the current line.
 * `<` now dedents current line
