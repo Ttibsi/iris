@@ -3,6 +3,7 @@
 * `;lineno` command now toggles line numbers
 * Simplified populating version command with rawterm version at build time in
 python script
+* Underscores are now counted as a letter when the cursor jumps around
 
 ### v0.0.4 | 27/Sept/2026
 

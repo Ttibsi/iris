@@ -81,7 +81,6 @@ TEST_CASE("lines", "[textio]") {
 TEST_CASE("is_letter", "[textio]") {
     REQUIRE(is_letter('a'));
     REQUIRE(is_letter('L'));
-    REQUIRE_FALSE(is_letter('_'));
     REQUIRE_FALSE(is_letter(':'));
 }
 
