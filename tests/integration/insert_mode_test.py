@@ -286,7 +286,7 @@ def test_press_tab_for_spaces(r: TmuxRunner):
 
     assert r.lines()[0] == " 1\u2502    !"
     assert r.await_statusbar_parts()[-1] == "1:6"
-    assert "[X]" in r.await_statusbar_parts()
+    assert r.MODIFIED_MARKER in r.await_statusbar_parts()
 
 
 @setup("tests/fixture/test_file_1.txt")
@@ -305,7 +305,7 @@ def test_multi_file_cur_file_only_modified(r: TmuxRunner):
     r.press("i")
     r.press("!")
 
-    assert r.await_statusbar_parts()[1] == "[X]"
+    assert r.await_statusbar_parts()[1] == r.MODIFIED_MARKER
     assert r.await_statusbar_parts()[-1] == "1:2"
     assert r.cursor_pos() == (1, 4)
 

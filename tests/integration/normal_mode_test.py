@@ -461,8 +461,7 @@ def test_upper_j_key_end_of_file(r: TmuxRunner):
     r.press("J")
 
     # Check nothing has changed
-    # TODO: replace with r.MODIFIED_MARKER
-    assert "[X]" not in r.statusbar_parts()
+    assert r.MODIFIED_MARKER not in r.statusbar_parts()
     assert len(r.statusbar_parts())
 
 
@@ -471,8 +470,7 @@ def test_upper_k_key_start_of_file(r: TmuxRunner):
     r.press("K")
 
     # Check nothing has changed
-    # TODO: replace with r.MODIFIED_MARKER
-    assert "[X]" not in r.statusbar_parts()
+    assert r.MODIFIED_MARKER not in r.statusbar_parts()
     assert len(r.statusbar_parts())
 
 
@@ -592,11 +590,11 @@ def test_e_key(r: TmuxRunner):
 @setup("tests/fixture/test_file_1.txt")
 def test_left_chevron_key(r: TmuxRunner):
     r.press('<')
-    assert "[X]" not in r.statusbar_parts()
+    assert r.MODIFIED_MARKER not in r.statusbar_parts()
 
     r.press('j')
     r.press('<')
-    assert "[X]" in r.statusbar_parts()
+    assert r.MODIFIED_MARKER in r.statusbar_parts()
     assert "2\u2502here" in r.lines()[1]
 
 
