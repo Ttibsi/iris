@@ -352,6 +352,16 @@ void Model::toggle_case() {
             indent_curr_line();
         } break;
 
+        case ActionType::MoveLineDown: {
+            redo_stack.top().line_pos--;
+
+            std::ignore = move_line_up();
+        } break;
+        case ActionType::MoveLineUp: {
+            redo_stack.top().line_pos++;
+            std::ignore = move_line_down();
+        } break;
+
         default:
             break;
     };
@@ -426,6 +436,14 @@ void Model::toggle_case() {
             dedent_curr_line();
         } break;
 
+        case ActionType::MoveLineDown: {
+            std::ignore = move_line_down();
+        } break;
+
+        case ActionType::MoveLineUp: {
+            std::ignore = move_line_up();
+        } break;
+
         default:
             break;
     };
@@ -443,12 +461,14 @@ void Model::toggle_case() {
 [[nodiscard]] bool Model::move_line_down() {
     if (current_line == buf.size() - 1) { return false; }
     std::iter_swap(buf.begin() + current_line, buf.begin() + current_line + 1);
+    unsaved = true;
     return true;
 }
 
 [[nodiscard]] bool Model::move_line_up() {
     if (!current_line) { return false; }
     std::iter_swap(buf.begin() + current_line, buf.begin() + current_line - 1);
+    unsaved = true;
     return true;
 }
 

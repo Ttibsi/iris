@@ -440,6 +440,41 @@ def test_undo_redo_dedentline(r: TmuxRunner):
     assert r.lines()[1].startswith(" 2\u2502here")
 
 
+@setup("tests/fixture/lorem_ipsum.txt")
+def test_undo_redo_move_line_up(r: TmuxRunner):
+    r.press("j")
+    r.press("K")
+    assert r.lines()[0].startswith("  1\u2502semper a")
+    assert r.lines()[1].startswith("  2\u2502Lorem ipsum")
+
+    # undo
+    r.press("u")
+    assert r.lines()[0].startswith("  1\u2502Lorem ipsum")
+    assert r.lines()[1].startswith("  2\u2502semper a")
+
+    # redo
+    r.press("R")
+    assert r.lines()[0].startswith("  1\u2502semper a")
+    assert r.lines()[1].startswith("  2\u2502Lorem ipsum")
+
+
+@setup("tests/fixture/lorem_ipsum.txt")
+def test_undo_redo_move_line_down(r: TmuxRunner):
+    r.press("J")
+    assert r.lines()[0].startswith("  1\u2502semper a")
+    assert r.lines()[1].startswith("  2\u2502Lorem ipsum")
+
+    # undo
+    r.press("u")
+    assert r.lines()[0].startswith("  1\u2502Lorem ipsum")
+    assert r.lines()[1].startswith("  2\u2502semper a")
+
+    # redo
+    r.press("R")
+    assert r.lines()[0].startswith("  1\u2502semper a")
+    assert r.lines()[1].startswith("  2\u2502Lorem ipsum")
+
+
 @setup("tests/fixture/test_file_1.txt")
 def test_upper_j_key(r: TmuxRunner):
     r.press("J")
