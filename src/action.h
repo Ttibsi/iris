@@ -150,7 +150,7 @@ template <typename T, typename U>
                 v->get_active_model()->buf.at(v->get_active_model()->current_line)));
 
             v->get_active_model()->delete_current_line();
-            v->change_model_cursor();
+            v->reset_cursor();
             v->draw_screen();
         } break;
 
@@ -435,8 +435,7 @@ template <typename T, typename U>
             if constexpr (std::is_same_v<T, char> && std::is_same_v<U, bool>) {
                 bool ret = v->get_active_model()->go_to_mark(action.payload);
 
-                // TODO: rename this method to something like "replace cursor"
-                v->change_model_cursor();
+                v->reset_cursor();
                 return ret;
             }
             return {};

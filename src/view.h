@@ -63,7 +63,7 @@ struct View {
     void tab_prev();
     [[nodiscard]] uint_t visible_tab_bar() const;
     [[maybe_unused]] uint_t set_lineno_offset(Model*);
-    void change_model_cursor();
+    void reset_cursor();
     bool set_buffer(const std::size_t, const std::size_t);
     void draw_overlay(std::span<std::string>, std::string_view);
     [[nodiscard]] std::string render_cursor_coords() const;

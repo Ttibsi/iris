@@ -696,7 +696,7 @@ bool Controller::parse_command() {
                 quit_flag = true;
                 return false;
             case Redraw:
-                view.change_model_cursor();
+                view.reset_cursor();
                 return true;
             default:
                 return false;
@@ -721,7 +721,7 @@ bool Controller::parse_command() {
     } else if (cmd == ";lineno") {
         LINE_NUMBERS = !LINE_NUMBERS;
         view.set_lineno_offset(view.get_active_model());
-        view.change_model_cursor();
+        view.reset_cursor();
         return true;
 
 #ifndef NDEBUG
@@ -752,7 +752,7 @@ bool Controller::parse_command() {
                 view.active_model = view.view_models.size() - 1;
             }
 
-            view.change_model_cursor();
+            view.reset_cursor();
 
             return true;
         }
