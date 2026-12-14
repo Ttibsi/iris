@@ -80,7 +80,7 @@ def test_quit_all_this_modified_file(r: TmuxRunner):
     r.iris_cmd("qa")
 
     assert r.await_statusbar_parts()[-2] != "[2]"
-    assert r.await_statusbar_parts()[1] == "[X]"
+    assert r.await_statusbar_parts()[1] == r.MODIFIED_MARKER
     assert " | " not in r.lines()[0]  # no tab bar
     r.await_cursor_pos(0, current_cursor[1])
 
@@ -196,11 +196,11 @@ def test_write_to_new_file(r: TmuxRunner):
 @setup("tests/fixture/test_file_1.txt", multi_file=True)
 def test_write_all_command(r: TmuxRunner):
     r.press("x")
-    assert r.statusbar_parts()[1] == "[X]"
+    assert r.statusbar_parts()[1] == r.MODIFIED_MARKER
     assert "*" in r.await_tab_bar_parts()[1]
 
     r.iris_cmd("wa")
-    assert "[X]" not in r.statusbar_parts()
+    assert r.MODIFIED_MARKER not in r.statusbar_parts()
     assert "*" not in r.await_tab_bar_parts()[1]
 
     with open(r.filename, "r") as f:
