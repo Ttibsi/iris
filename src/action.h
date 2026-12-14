@@ -275,6 +275,9 @@ template <typename T, typename U>
             auto logger = spdlog::get("basic_logger");
             if (logger != nullptr) { logger->info("Action called: MoveLineDown"); }
 
+            v->get_active_model()->undo_stack.push_back(
+                Change(ActionType::MoveLineDown, v->get_active_model()->current_line + 1, 0));
+
             bool actionable = v->get_active_model()->move_line_down();
             if (actionable) { v->cursor_down(); }
             return {};
@@ -283,6 +286,9 @@ template <typename T, typename U>
         case ActionType::MoveLineUp: {
             auto logger = spdlog::get("basic_logger");
             if (logger != nullptr) { logger->info("Action called: MoveLineUp"); }
+
+            v->get_active_model()->undo_stack.push_back(
+                Change(ActionType::MoveLineUp, v->get_active_model()->current_line - 1, 0));
 
             bool actionable = v->get_active_model()->move_line_up();
             if (actionable) { v->cursor_up(); }

@@ -11,8 +11,8 @@ enum class ActionType;
 
 struct Change {
     const ActionType action;
-    const uint_t line_pos;
-    const uint_t char_pos;
+    uint_t line_pos;
+    uint_t char_pos;
     std::optional<char> payload;
     std::optional<const std::string> text;
 
