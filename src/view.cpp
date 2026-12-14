@@ -531,7 +531,7 @@ void View::tab_next() {
     }
 
     set_lineno_offset(get_active_model());
-    change_model_cursor();
+    reset_cursor();
 }
 
 void View::tab_prev() {
@@ -542,7 +542,7 @@ void View::tab_prev() {
     }
 
     set_lineno_offset(get_active_model());
-    change_model_cursor();
+    reset_cursor();
 }
 
 [[nodiscard]] uint_t View::visible_tab_bar() const {
@@ -559,7 +559,7 @@ void View::tab_prev() {
     return line_number_offset;
 }
 
-void View::change_model_cursor() {
+void View::reset_cursor() {
     const uint_t vertical =
         get_active_model()->current_line - get_active_model()->view_offset + visible_tab_bar() + 1;
     std::size_t horizontal = get_active_model()->current_char;
@@ -576,7 +576,7 @@ bool View::set_buffer(const std::size_t bufnr, const std::size_t model_len) {
     if (bufnr >= model_len) { return false; }
 
     view_models.at(active_model) = &ctrlr_ptr->models.at(std::size_t(bufnr));
-    change_model_cursor();
+    reset_cursor();
     return true;
 }
 

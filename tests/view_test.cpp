@@ -577,7 +577,7 @@ TEST_CASE("set_lineno_offset", "[view]") {
 }
 
 // NOTE: This function is called as part of tab_next() and tab_prev
-TEST_CASE("change_model_cursor", "[view]") {
+TEST_CASE("reset_cursor", "[view]") {
     Controller c;
     auto v = View(&c, rawterm::Pos(24, 80));
     auto m = Model(
