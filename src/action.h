@@ -165,7 +165,9 @@ template <typename T, typename U>
                 ActionType::DelCurrentWord, v->get_active_model()->current_line,
                 word.value().start_pos, word.value().text));
 
-            v->get_active_model()->delete_current_word(word.value());
+            const int delta = v->get_active_model()->delete_current_word(word.value());
+            v->cur.move_left(delta);
+            v->get_active_model()->current_char -= delta;
         } break;
 
         case ActionType::EndOfLine: {
