@@ -534,7 +534,7 @@ bool Controller::enter_command_mode() {
 
             // Show live view for searching
             if (view.command_text.size() >= 3 && view.command_text.substr(0, 2) == ";s" &&
-                !in.isSpace()) {
+                !in.code.empty()) {
                 // If the command isn't a complete find/replace, we don't want to draw the border
                 // yet
                 const long pipes = std::count_if(
@@ -651,9 +651,25 @@ bool Controller::parse_command() {
         return true;
 
     } else if (cmd == ";wqa") {
-        std::ignore = write_all();
-        std::ignore = quit_app(true);
-        return true;
+        const WriteAllData write_data = write_all();
+        if (!write_data.valid) {
+            view.display_message(
+                "Did not write all files? (TODO: improve this message)", rawterm::Colors::red);
+            return false;
+        }
+
+        const QuitAll quit_all_ret = quit_all();
+        switch (quit_all_ret) {
+            using enum QuitAll;
+            case Close:
+                quit_flag = true;
+                return false;
+            case Redraw:
+                view.change_model_cursor();
+                return true;
+            default:
+                return false;
+        }
 
     } else if (cmd == ";wq") {
         // This just does the same as ;w and ;q
@@ -663,7 +679,7 @@ bool Controller::parse_command() {
         return false;
 
     } else if (cmd == ";wa") {
-        WriteAllData write_data = write_all();
+        const WriteAllData write_data = write_all();
         if (write_data.valid) {
             std::string msg = std::format("Saved {} files", write_data.files);
             view.display_message(msg, rawterm::Colors::green);
