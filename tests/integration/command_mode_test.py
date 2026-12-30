@@ -28,7 +28,7 @@ def test_quit_with_modified_buffer(r: TmuxRunner):
     assert "255;0;0" in err_line  # red text
 
 
-@setup("tests/fixture/temp_file_2.txt", multi_file=True)
+@setup("tests/fixture/test_file_2.txt", multi_file=True)
 def test_quit_all_with_modified_buffer(r: TmuxRunner):
     r.press("i")
     r.type_str("test")
