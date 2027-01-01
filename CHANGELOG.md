@@ -3,6 +3,7 @@
 * `;lineno` command now toggles line numbers
 * Simplified populating version command with rawterm version at build time in
 python script
+* added `;listbuf` and `;listmark` as aliases for `;lb` and `;lm`
 * `dw` now moves the cursor to the start of the word being deleted
 * `wqa` now closes previously unsaved windows after triggering a save
 

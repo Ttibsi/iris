@@ -86,9 +86,9 @@ following commands in alphabetical order are available:
 | `;b <int>`         | Display the buffer at the given index                           |
 | `;f <str>`         | Find the next occurence of the given string in the buffer       |
 | `;f`               | Find the next occurence of the previously entered string        |
-| `;lb`              | List all open buffers                                           |
+| `;lb`              | List all open buffers (alias `;listbuf`)                        |
 | `;lineno`          | Toggle line numbers                                             |
-| `;lm`              | List marks on the current file                                  |
+| `;lm`              | List marks on the current file (alias `;listmark`)              |
 | `;ping`            | `pong` (for testing purposes)                                   |
 | `;e`               | Open a new buffer - specify a filename to open an existing file |
 | `;q`               | Quit                                                            |
