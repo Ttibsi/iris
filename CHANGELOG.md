@@ -4,8 +4,12 @@
 * Simplified populating version command with rawterm version at build time in
 python script
 * added `;listbuf` and `;listmark` as aliases for `;lb` and `;lm`
+* `dw` now moves the cursor to the start of the word being deleted
+* `wqa` now closes previously unsaved windows after triggering a save
 
-### v0.0.4 | 27/Sept/2026
+* When adding/removing newlines, the line numbers now adjust their padding
+based on the number of digits in the line number. Padding would previously
+not change when reaching `10` or `100` etc
 
 ### v0.0.4 | 27/Sept/2026
 * `>` now intends the current line.

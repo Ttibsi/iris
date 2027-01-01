@@ -463,8 +463,9 @@ TEST_CASE("undo", "[model]") {
         m.current_char = 1;
         m.undo_stack.push_back(Change(ActionType::DelCurrentWord, 1, 0, "line"));
 
-        m.delete_current_word(m.current_word().value());
+        const int delta = m.delete_current_word(m.current_word().value());
         REQUIRE(m.buf.at(1) == " two");
+        REQUIRE(delta == 1);
 
         REQUIRE(m.undo(24));
         REQUIRE(m.buf.at(1) == "line two");
@@ -592,8 +593,9 @@ TEST_CASE("redo", "[model]") {
         m.current_char = 1;
         m.undo_stack.push_back(Change(ActionType::DelCurrentWord, 1, 0, "line"));
 
-        m.delete_current_word(m.current_word().value());
+        const int delta = m.delete_current_word(m.current_word().value());
         REQUIRE(m.buf.at(1) == " two");
+        REQUIRE(delta == 1);
 
         REQUIRE(m.undo(24));
         REQUIRE(m.buf.at(1) == "line two");
@@ -732,14 +734,16 @@ TEST_CASE("delete_current_word", "[model]") {
     m.current_line = 1;
     m.current_char = 2;
 
-    m.delete_current_word(m.current_word().value());
+    int delta = m.delete_current_word(m.current_word().value());
     REQUIRE(m.buf.at(1) == " two");
+    REQUIRE(delta == 2);
 
     m.current_line = 2;
     m.current_char = 7;
 
-    m.delete_current_word(m.current_word().value());
+    delta = m.delete_current_word(m.current_word().value());
     REQUIRE(m.buf.at(2) == "line ");
+    REQUIRE(delta == 2);
 }
 
 TEST_CASE("search_text", "[model]") {
